@@ -1,0 +1,52 @@
+15:27:07 **** Build of configuration Debug for project Lab2_Ex10 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:106:8: warning: implicit declaration of function 'matrixShiftLeft' [-Wimplicit-function-declaration]
+  106 |        matrixShiftLeft();
+      |        ^~~~~~~~~~~~~~~
+../Core/Src/main.c:109:7: warning: implicit declaration of function 'matrixDisplayRow' [-Wimplicit-function-declaration]
+  109 |       matrixDisplayRow(count);
+      |       ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:110:7: warning: implicit declaration of function 'matrixLedScanCol' [-Wimplicit-function-declaration]
+  110 |       matrixLedScanCol(count++);
+      |       ^~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:243:6: warning: conflicting types for 'matrixLedScanCol'
+  243 | void matrixLedScanCol(int num){
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:110:7: note: previous implicit declaration of 'matrixLedScanCol' was here
+  110 |       matrixLedScanCol(count++);
+      |       ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:260:6: warning: conflicting types for 'matrixDisplayRow'
+  260 | void matrixDisplayRow(int num){
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:109:7: note: previous implicit declaration of 'matrixDisplayRow' was here
+  109 |       matrixDisplayRow(count);
+      |       ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:264:6: warning: conflicting types for 'matrixShiftLeft'
+  264 | void matrixShiftLeft(){
+      |      ^~~~~~~~~~~~~~~
+../Core/Src/main.c:106:8: note: previous implicit declaration of 'matrixShiftLeft' was here
+  106 |        matrixShiftLeft();
+      |        ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "Lab2_Ex10.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\NCPC\OneDrive\Desktop\Lab2_VXL-VDK\STM32CubeIDE Files\Lab2_Ex10\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Lab2_Ex10.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Lab2_Ex10.elf
+ 
+arm-none-eabi-size   Lab2_Ex10.elf 
+arm-none-eabi-objdump -h -S  Lab2_Ex10.elf  > "Lab2_Ex10.list"
+arm-none-eabi-objcopy  -O ihex  Lab2_Ex10.elf  "Lab2_Ex10.hex"
+arm-none-eabi-objcopy  -O binary  Lab2_Ex10.elf  "Lab2_Ex10.bin"
+   text	   data	    bss	    dec	    hex	filename
+   7140	     36	   1652	   8828	   227c	Lab2_Ex10.elf
+Finished building: default.size.stdout
+ 
+Finished building: Lab2_Ex10.hex
+Finished building: Lab2_Ex10.bin
+ 
+ 
+Finished building: Lab2_Ex10.list
+ 
+
+15:27:08 Build Finished. 0 errors, 6 warnings. (took 811ms)
+

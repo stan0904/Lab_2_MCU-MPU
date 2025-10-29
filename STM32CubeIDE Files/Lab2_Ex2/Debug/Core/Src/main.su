@@ -1,0 +1,11 @@
+SoftwareTimer.h:14:6:setTimer1	16	static
+SoftwareTimer.h:19:6:timerRun	4	static
+SoftwareTimer.h:31:6:setTimer2	16	static
+SoftwareTimer.h:36:6:timerRun2	4	static
+main.c:66:5:main	16	static
+main.c:149:6:SystemClock_Config	72	static
+main.c:185:13:MX_TIM2_Init	32	static
+main.c:230:13:MX_GPIO_Init	32	static
+main.c:267:6:sevenSegDisplay	48	static
+main.c:271:7:HAL_TIM_PeriodElapsedCallback	16	static
+main.c:281:6:Error_Handler	4	static,ignoring_inline_asm

@@ -1,0 +1,54 @@
+15:15:01 **** Incremental Build of configuration Debug for project Lab2_Ex5-8 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:117:8: warning: implicit declaration of function 'updateClockBuffer' [-Wimplicit-function-declaration]
+  117 |        updateClockBuffer();
+      |        ^~~~~~~~~~~~~~~~~
+../Core/Src/main.c:118:8: warning: implicit declaration of function 'update7SEG' [-Wimplicit-function-declaration]
+  118 |        update7SEG(LED_index++);
+      |        ^~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:265:6: warning: conflicting types for 'updateClockBuffer'
+  265 | void updateClockBuffer(){
+      |      ^~~~~~~~~~~~~~~~~
+../Core/Src/main.c:117:8: note: previous implicit declaration of 'updateClockBuffer' was here
+  117 |        updateClockBuffer();
+      |        ^~~~~~~~~~~~~~~~~
+../Core/Src/main.c:283:6: warning: conflicting types for 'update7SEG'
+  283 | void update7SEG(int index){
+      |      ^~~~~~~~~~
+../Core/Src/main.c:118:8: note: previous implicit declaration of 'update7SEG' was here
+  118 |        update7SEG(LED_index++);
+      |        ^~~~~~~~~~
+../Core/Src/main.c: In function 'update7SEG':
+../Core/Src/main.c:289:10: warning: implicit declaration of function 'sevenSegDisplay' [-Wimplicit-function-declaration]
+  289 |          sevenSegDisplay(led_buffer[0]);
+      |          ^~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:314:6: warning: conflicting types for 'sevenSegDisplay'
+  314 | void sevenSegDisplay(int num){
+      |      ^~~~~~~~~~~~~~~
+../Core/Src/main.c:289:10: note: previous implicit declaration of 'sevenSegDisplay' was here
+  289 |          sevenSegDisplay(led_buffer[0]);
+      |          ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "Lab2_Ex5-8.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\NCPC\OneDrive\Desktop\Lab2_VXL-VDK\STM32CubeIDE Files\Lab2_Ex5-8\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Lab2_Ex5-8.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Lab2_Ex5-8.elf
+ 
+arm-none-eabi-size   Lab2_Ex5-8.elf 
+arm-none-eabi-objdump -h -S  Lab2_Ex5-8.elf  > "Lab2_Ex5-8.list"
+arm-none-eabi-objcopy  -O ihex  Lab2_Ex5-8.elf  "Lab2_Ex5-8.hex"
+   text	   data	    bss	    dec	    hex	filename
+   7748	     48	   1656	   9452	   24ec	Lab2_Ex5-8.elf
+arm-none-eabi-objcopy  -O binary  Lab2_Ex5-8.elf  "Lab2_Ex5-8.bin"
+Finished building: default.size.stdout
+ 
+Finished building: Lab2_Ex5-8.hex
+Finished building: Lab2_Ex5-8.bin
+ 
+ 
+Finished building: Lab2_Ex5-8.list
+ 
+
+15:15:02 Build Finished. 0 errors, 6 warnings. (took 1s.32ms)
+

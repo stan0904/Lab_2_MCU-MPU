@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Lab2_Ex1/Core/Src/SoftwareTimer&apos; to &apos;SoftwareTimer.h&apos;" description="Rename resource &apos;SoftwareTimer&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/SoftwareTimer" name="SoftwareTimer.h" stamp="1759215404405" updateReferences="true"/>
+</session>

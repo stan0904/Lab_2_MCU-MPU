@@ -1,0 +1,45 @@
+/*
+ * SoftwareTimer.h
+ *
+ *  Created on: Oct 1, 2025
+ *      Author: stan0904
+ */
+
+#ifndef SRC_SOFTWARETIMER_H_
+#define SRC_SOFTWARETIMER_H_
+
+int timer1Counter = 0;
+int timer1Flag = 0;
+
+void set_timer1(int duration){
+	timer1Counter = duration;
+	timer1Flag = 0;
+}
+
+void timerRun(){
+	if (timer1Counter > 0){
+		timer1Counter--;
+		if (timer1Counter <= 0){
+			timer1Flag = 1;
+		}
+	}
+}
+
+// Exercise 4
+int timer2Counter = 0;
+int timer2Flag = 0;
+
+void set_timer2(int duration){
+	timer2Counter = duration;
+	timer2Flag = 1;
+}
+void timerRun2(){
+	if (timer2Counter > 0){
+		timer2Counter--;
+		if (timer2Counter <= 0){
+			timer2Flag = 1;
+		}
+	}
+}
+
+#endif /* SRC_SOFTWARETIMER_H_ */

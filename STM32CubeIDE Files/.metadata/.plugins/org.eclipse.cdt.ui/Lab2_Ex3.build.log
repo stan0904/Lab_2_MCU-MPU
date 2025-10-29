@@ -1,0 +1,45 @@
+09:16:57 **** Build of configuration Debug for project Lab2_Ex3 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:117:8: warning: implicit declaration of function 'update7SEG' [-Wimplicit-function-declaration]
+  117 |        update7SEG(LED_index++);
+      |        ^~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:249:6: warning: conflicting types for 'update7SEG'
+  249 | void update7SEG(int index){
+      |      ^~~~~~~~~~
+../Core/Src/main.c:117:8: note: previous implicit declaration of 'update7SEG' was here
+  117 |        update7SEG(LED_index++);
+      |        ^~~~~~~~~~
+../Core/Src/main.c: In function 'update7SEG':
+../Core/Src/main.c:255:10: warning: implicit declaration of function 'sevenSegDisplay' [-Wimplicit-function-declaration]
+  255 |          sevenSegDisplay(led_buffer[0]);
+      |          ^~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:280:6: warning: conflicting types for 'sevenSegDisplay'
+  280 | void sevenSegDisplay(int num){
+      |      ^~~~~~~~~~~~~~~
+../Core/Src/main.c:255:10: note: previous implicit declaration of 'sevenSegDisplay' was here
+  255 |          sevenSegDisplay(led_buffer[0]);
+      |          ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "Lab2_Ex3.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\NCPC\OneDrive\Desktop\Lab2_VXL-VDK\STM32CubeIDE Files\Lab2_Ex3\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Lab2_Ex3.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Lab2_Ex3.elf
+ 
+arm-none-eabi-size   Lab2_Ex3.elf 
+arm-none-eabi-objdump -h -S  Lab2_Ex3.elf  > "Lab2_Ex3.list"
+arm-none-eabi-objcopy  -O ihex  Lab2_Ex3.elf  "Lab2_Ex3.hex"
+arm-none-eabi-objcopy  -O binary  Lab2_Ex3.elf  "Lab2_Ex3.bin"
+   text	   data	    bss	    dec	    hex	filename
+   7464	     36	   1660	   9160	   23c8	Lab2_Ex3.elf
+Finished building: default.size.stdout
+ 
+Finished building: Lab2_Ex3.bin
+Finished building: Lab2_Ex3.hex
+ 
+ 
+Finished building: Lab2_Ex3.list
+ 
+
+09:16:59 Build Finished. 0 errors, 4 warnings. (took 1s.280ms)
+
